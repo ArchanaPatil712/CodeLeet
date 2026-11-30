@@ -1,0 +1,28 @@
+The Fibonacci numbers, commonly denoted F(n) form a sequence, called the Fibonacci sequence, such that each number is the sum of the two preceding ones, starting from 0 and 1. That is,
+F(0) = 0, F(1) = 1
+F(n) = F(n - 1) + F(n - 2), for n > 1.
+Given n, calculate F(n).
+
+public class Solution {
+    public int fib(int n) {
+        if (n <= 1) {
+            return n;
+        }
+        
+        int prev2 = 0; // F(0)
+        int prev1 = 1; // F(1)
+        
+        for (int i = 2; i <= n; i++) {
+            int current = prev1 + prev2;
+            prev2 = prev1;
+            prev1 = current;
+        }
+        
+        return prev1;
+    }
+
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+        System.out.println("F(6) = " + sol.fib(6)); // Output: 8
+    }
+}

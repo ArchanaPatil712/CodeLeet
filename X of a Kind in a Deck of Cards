@@ -1,0 +1,40 @@
+You are given an integer array deck where deck[i] represents the number written on the ith card.
+
+Partition the cards into one or more groups such that:
+
+Each group has exactly x cards where x > 1, and
+All the cards in one group have the same integer written on them.
+Return true if such partition is possible, or false otherwise.
+
+
+
+import java.util.HashMap;
+import java.util.Map;
+
+class Solution {
+    public boolean hasGroupsSizeX(int[] deck) {
+        // 1. Count the frequency of each card number
+        Map<Integer, Integer> countMap = new HashMap<>();
+        for (int card : deck) {
+            countMap.put(card, countMap.getOrDefault(card, 0) + 1);
+        }
+
+        // 2. Find the GCD of all frequencies
+        int overallGcd = 0;
+        for (int count : countMap.values()) {
+            overallGcd = gcd(overallGcd, count);
+            
+            // Early exit: if GCD drops to 1, no valid group size > 1 exists
+            if (overallGcd == 1) {
+                return false;
+            }
+        }
+
+        return overallGcd >= 2;
+    }
+
+    // Helper method to compute Greatest Common Divisor using Euclidean algorithm
+    private int gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a % b);
+    }
+}

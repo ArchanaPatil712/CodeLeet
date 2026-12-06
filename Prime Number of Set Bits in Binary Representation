@@ -1,0 +1,23 @@
+Given two integers left and right, return the count of numbers in the inclusive range [left, right] having a prime number of set bits in their binary representation.
+Recall that the number of set bits an integer has is the number of 1's present when written in binary.
+For example, 21 written in binary is 10101, which has 3 set bits.
+
+class Solution {
+    public int countPrimeSetBits(int left, int right) {
+        // 665772 in binary is 10100010100010101100
+        // The set bits (1s) are at indices: 2, 3, 5, 7, 11, 13, 17, 19
+        int primeMask = 665772;
+        int count = 0;
+
+        for (int i = left; i <= right; i++) {
+            int setBits = Integer.bitCount(i);
+            
+            // Check if the 'setBits'-th bit is 1 in primeMask
+            if (((primeMask >> setBits) & 1) == 1) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}

@@ -1,0 +1,24 @@
+A perfect number is a positive integer that is equal to the sum of its positive divisors, excluding the number itself. A divisor of an integer x is an integer that can divide x evenly.
+Given an integer n, return true if n is a perfect number, otherwise return false.
+
+class Solution {
+    public boolean checkPerfectNumber(int n) {
+        if (n <= 1) {
+            return false;
+        }
+
+        long sum = 1; // 1 is a proper divisor for all n > 1
+
+        for (long i = 2; i * i <= n; i++) {
+            if (n % i == 0) {
+                sum += i;
+                long pair = n / i;
+                if (pair != i && pair != n) {
+                    sum += pair;
+                }
+            }
+        }
+
+        return sum == n;
+    }
+}

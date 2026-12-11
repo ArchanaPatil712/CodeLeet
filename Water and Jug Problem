@@ -1,0 +1,31 @@
+You are given two jugs with capacities x liters and y liters. You have an infinite water supply. Return whether the total amount of water in both jugs may reach target using the following operations:
+Fill either jug completely with water.
+Completely empty either jug.
+Pour water from one jug into another until the receiving jug is full, or the transferring jug is empty.
+
+class Solution {
+    public boolean canMeasureWater(int x, int y, int target) {
+        // Base case: target cannot exceed total combined capacity
+        if (x + y < target) {
+            return false;
+        }
+        
+        // Edge case: 0 liters is always achievable
+        if (target == 0) {
+            return true;
+        }
+        
+        // Check if target is a multiple of gcd(x, y)
+        return target % gcd(x, y) == 0;
+    }
+
+    // Euclidean algorithm to find Greatest Common Divisor
+    private int gcd(int a, int b) {
+        while (b != 0) {
+            int temp = b;
+            b = a % b;
+            a = temp;
+        }
+        return a;
+    }
+}

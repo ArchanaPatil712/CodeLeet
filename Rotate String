@@ -1,0 +1,28 @@
+Given two strings s and goal, return true if and only if s can become goal after some number of shifts on s.
+A shift on s consists of moving the leftmost character of s to the rightmost position.
+For example, if s = "abcde", then it will be "bcdea" after one shift.
+Brute force solution
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length()!=goal.length()) return false;
+        char[] str=s.toCharArray();
+        int n=str.length;
+        for(int k=0;k<n;k++){
+            if(new String(str).equals(goal)) return true;
+            char first=str[0];
+            for(int i=1;i<n;i++){
+                str[i-1]=str[i];
+            }
+            str[n-1]=first;
+        }
+        return false;
+    }
+}
+
+Optimal Solution
+class Solution {
+    public boolean rotateString(String s, String goal) {
+        if(s.length()!=goal.length()) return false;
+        return (s+s).contains(goal);
+    }
+}

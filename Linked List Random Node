@@ -1,0 +1,43 @@
+Given a singly linked list, return a random node's value from the linked list. Each node must have the same probability of being chosen.
+Implement the Solution class:
+Solution(ListNode head) Initializes the object with the head of the singly-linked list head.
+int getRandom() Chooses a node randomly from the list and returns its value. All the nodes of the list should be equally likely to be chosen.
+
+import java.util.Random;
+
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    private ListNode head;
+    private Random random;
+
+    public Solution(ListNode head) {
+        this.head = head;
+        this.random = new Random();
+    }
+    
+    public int getRandom() {
+        ListNode curr = this.head;
+        int chosenValue = 0;
+        int scope = 1; // Tracks the number of nodes seen so far
+
+        while (curr != null) {
+            // Pick the current node with probability 1 / scope
+            if (this.random.nextInt(scope) == 0) {
+                chosenValue = curr.val;
+            }
+            scope++;
+            curr = curr.next;
+        }
+        
+        return chosenValue;
+    }
+}
